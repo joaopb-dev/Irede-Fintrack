@@ -1,5 +1,6 @@
 package fintrack.controller;
 
+import fintrack.exceptions.EntradaInvalidaException;
 import fintrack.model.Transacao;
 import fintrack.model.TransacaoMensal;
 
@@ -17,7 +18,12 @@ public class FinTracker {
     public void adicionarTransacao(String descricao, double valor, boolean ehReceita, LocalDate data, boolean recorrente){
         // O objeto já é adicionado diretamente no array dessa forma, não precisa passar por uma variável.
         if(recorrente){
-            transacoes.add(new TransacaoMensal(descricao, valor, ehReceita, data));
+            try{
+                transacoes.add(new TransacaoMensal(descricao, valor, ehReceita, data));
+            }catch (EntradaInvalidaException ex){
+                return;
+            }
+
         } else {
             transacoes.add(new Transacao(descricao, valor, ehReceita, data));
         }

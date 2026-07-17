@@ -101,7 +101,14 @@ public class Main {
                         sc.next();
                         break;
                     }
-                    System.out.print("Digite a data, ex: 16-07-2026: ");
+
+                    if(recorrente){
+                        System.out.println("Digite a data, ex: 16-07-2026:");
+                        System.out.print("OBS: Pra transação recorrente a data máxima permitida é dia 28. ");
+                    } else{
+                        System.out.print("Digite a data, ex: 16-07-2026: ");
+                    }
+
                     try {
                         data = Formatador.formatarData(sc.next());
                     }
